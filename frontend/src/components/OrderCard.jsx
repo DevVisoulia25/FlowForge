@@ -19,9 +19,9 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
   // Calculate deadline badge status
   const getDeadlineInfo = () => {
     if (order.status === 'Completed') {
-      return { badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', label: 'Completed' };
+      return { badge: 'bg-success/20 text-success-ink border-success/30', label: 'Completed' };
     }
-    if (!order.dueDate) return { badge: 'bg-slate-500/20 text-slate-300', label: 'On Schedule' };
+    if (!order.dueDate) return { badge: 'bg-subtle text-muted', label: 'On Schedule' };
 
     const now = new Date();
     const due = new Date(order.dueDate);
@@ -29,22 +29,22 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
     const diffHours = diffMs / (1000 * 60 * 60);
 
     if (diffHours < 0 || order.status === 'Delayed') {
-      return { badge: 'bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse', label: 'Overdue' };
+      return { badge: 'bg-danger/20 text-danger border-danger/40 animate-pulse', label: 'Overdue' };
     }
     if (diffHours <= 48) {
-      return { badge: 'bg-amber-500/20 text-amber-300 border-amber-500/30', label: 'Due Soon' };
+      return { badge: 'bg-warning/20 text-warning-ink border-warning/30', label: 'Due Soon' };
     }
-    return { badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', label: 'On Schedule' };
+    return { badge: 'bg-success/20 text-success-ink border-success/30', label: 'On Schedule' };
   };
 
   const getPriorityBadge = (p) => {
     switch (p) {
       case 'High':
-        return 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+        return 'bg-danger/20 text-danger border-danger/30';
       case 'Medium':
-        return 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+        return 'bg-warning/20 text-warning-ink border-warning/30';
       default:
-        return 'bg-slate-500/20 text-slate-300 border-slate-500/30';
+        return 'bg-subtle text-muted border-line';
     }
   };
 
@@ -88,14 +88,14 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
 
   return (
     <>
-      <div className="glass-card rounded-2xl p-5 border border-slate-800 flex flex-col justify-between space-y-4">
+      <div className="glass-card rounded-2xl p-5 border border-line flex flex-col justify-between space-y-4">
         {/* Header: Order #, Priority, Deadline Badge */}
         <div className="flex items-start justify-between">
           <div>
-            <span className="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+            <span className="text-xs font-mono font-bold text-brand bg-brand/10 px-2 py-0.5 rounded border border-brand/20">
               #{order.orderNumber}
             </span>
-            <h3 className="text-base font-bold text-white mt-1.5 line-clamp-1">{order.productName}</h3>
+            <h3 className="text-base font-bold text-ink mt-1.5 line-clamp-1">{order.productName}</h3>
           </div>
 
           <div className="flex flex-col items-end space-y-1">
@@ -110,34 +110,34 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
 
         {/* Pending Revert Status Warning */}
         {order.status === 'Pending Revert Approval' && (
-          <div className="bg-amber-500/10 border border-amber-500/30 p-2 rounded-xl text-xs text-amber-300 font-semibold flex items-center space-x-1.5">
+          <div className="bg-warning/10 border border-warning/30 p-2 rounded-xl text-xs text-warning-ink font-semibold flex items-center space-x-1.5">
             <RotateCcw className="w-3.5 h-3.5 animate-spin" />
             <span>Pending Revert Approval</span>
           </div>
         )}
 
         {/* Info Grid */}
-        <div className="grid grid-cols-2 gap-3 bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 text-xs">
-          <div className="flex items-center space-x-2 text-slate-300">
-            <User className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+        <div className="grid grid-cols-2 gap-3 bg-surface p-3 rounded-xl border border-line text-xs">
+          <div className="flex items-center space-x-2 text-muted">
+            <User className="w-3.5 h-3.5 text-muted flex-shrink-0" />
             <span className="truncate">{order.customerName}</span>
           </div>
-          <div className="flex items-center space-x-2 text-slate-300">
-            <Package className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-            <span>Qty: <strong className="text-white">{order.quantity}</strong></span>
+          <div className="flex items-center space-x-2 text-muted">
+            <Package className="w-3.5 h-3.5 text-muted flex-shrink-0" />
+            <span>Qty: <strong className="text-ink">{order.quantity}</strong></span>
           </div>
-          <div className="flex items-center space-x-2 text-slate-300 col-span-2">
-            <Clock className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-            <span className="text-[11px] text-slate-400">
+          <div className="flex items-center space-x-2 text-muted col-span-2">
+            <Clock className="w-3.5 h-3.5 text-muted flex-shrink-0" />
+            <span className="text-[11px] text-muted">
               Due: {new Date(order.dueDate).toLocaleDateString([], { dateStyle: 'medium' })}
             </span>
           </div>
         </div>
 
         {/* Current Stage */}
-        <div className="bg-indigo-950/30 p-2.5 rounded-xl border border-indigo-500/20 flex items-center justify-between text-xs">
-          <span className="text-slate-400 font-medium">Current Stage:</span>
-          <span className="font-bold text-indigo-300">
+        <div className="bg-brand/30 p-2.5 rounded-xl border border-brand/20 flex items-center justify-between text-xs">
+          <span className="text-muted font-medium">Current Stage:</span>
+          <span className="font-bold text-brand">
             {order.currentStageId?.name || 'Processing'}
           </span>
         </div>
@@ -146,7 +146,7 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
         <div className="pt-2 flex items-center space-x-2">
           <button
             onClick={() => navigate(`/orders/${order._id}`)}
-            className="flex-1 py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors border border-slate-700"
+            className="flex-1 py-2 px-3 bg-subtle hover:bg-subtle text-ink rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors border border-line"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>Details</span>
@@ -158,7 +158,7 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
               {isDepartmentView && (
                 <button
                   onClick={() => setIsRevertModalOpen(true)}
-                  className="py-2 px-2.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1 transition-colors"
+                  className="py-2 px-2.5 bg-warning/20 hover:bg-warning/30 text-warning-ink border border-warning/30 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1 transition-colors"
                   title="Request Revert to Previous Stage"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -168,7 +168,7 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
 
               <button
                 onClick={() => setIsCompleteModalOpen(true)}
-                className="flex-1 py-2 px-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors shadow-md shadow-indigo-600/20"
+                className="flex-1 py-2 px-3 bg-brand hover:bg-brand/90 text-white rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors shadow-md shadow-brand/20"
               >
                 <CheckCircle className="w-3.5 h-3.5" />
                 <span>Complete Stage</span>
@@ -180,28 +180,28 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
 
       {/* Complete Stage Modal */}
       {isCompleteModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className="glass-panel w-full max-w-md rounded-2xl p-6 border border-slate-700 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm">
+          <div className="glass-panel w-full max-w-md rounded-2xl p-6 border border-line shadow-2xl space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="p-3 bg-indigo-500/20 text-indigo-400 rounded-xl border border-indigo-500/30">
+              <div className="p-3 bg-brand/20 text-brand rounded-xl border border-brand/30">
                 <CheckCircle className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white">Complete Stage</h3>
-                <p className="text-xs text-slate-400">Advance Order #{order.orderNumber} to next stage</p>
+                <h3 className="text-base font-bold text-ink">Complete Stage</h3>
+                <p className="text-xs text-muted">Advance Order #{order.orderNumber} to next stage</p>
               </div>
             </div>
 
-            {error && <p className="text-xs text-rose-400">{error}</p>}
+            {error && <p className="text-xs text-danger">{error}</p>}
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">Department Remarks (Optional)</label>
+              <label className="block text-xs font-medium text-muted mb-1.5">Department Remarks (Optional)</label>
               <textarea
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}
                 placeholder="Stage completion notes..."
                 rows={3}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white focus:border-indigo-500"
+                className="w-full bg-surface border border-line rounded-xl p-3 text-xs text-ink focus:border-brand"
               ></textarea>
             </div>
 
@@ -209,7 +209,7 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
               <button
                 type="button"
                 onClick={() => setIsCompleteModalOpen(false)}
-                className="px-4 py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 rounded-xl text-xs"
+                className="px-4 py-2 bg-subtle text-muted hover:bg-subtle rounded-xl text-xs"
               >
                 Cancel
               </button>
@@ -217,7 +217,7 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
                 type="button"
                 onClick={handleConfirmComplete}
                 disabled={submitting}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold disabled:opacity-50"
+                className="px-4 py-2 bg-brand hover:bg-brand/90 text-white rounded-xl text-xs font-semibold disabled:opacity-50"
               >
                 {submitting ? 'Updating...' : 'Confirm Completion'}
               </button>
@@ -228,23 +228,23 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
 
       {/* Request Revert Modal */}
       {isRevertModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className="glass-panel w-full max-w-md rounded-2xl p-6 border border-amber-500/30 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm">
+          <div className="glass-panel w-full max-w-md rounded-2xl p-6 border border-warning/30 shadow-2xl space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="p-3 bg-amber-500/20 text-amber-400 rounded-xl border border-amber-500/30">
+              <div className="p-3 bg-warning/20 text-warning-ink rounded-xl border border-warning/30">
                 <RotateCcw className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white">Request Order Revert</h3>
-                <p className="text-xs text-slate-400">Request owner approval to return Order #{order.orderNumber} to previous stage</p>
+                <h3 className="text-base font-bold text-ink">Request Order Revert</h3>
+                <p className="text-xs text-muted">Request owner approval to return Order #{order.orderNumber} to previous stage</p>
               </div>
             </div>
 
-            {error && <p className="text-xs text-rose-400">{error}</p>}
+            {error && <p className="text-xs text-danger">{error}</p>}
 
             <form onSubmit={handleConfirmRevert} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-muted mb-1.5">
                   Reason for Revert (Required) *
                 </label>
                 <textarea
@@ -253,7 +253,7 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
                   onChange={(e) => setRevertReason(e.target.value)}
                   placeholder="Explain why this order needs to be returned to the previous department..."
                   rows={3}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white focus:border-amber-500"
+                  className="w-full bg-surface border border-line rounded-xl p-3 text-xs text-ink focus:border-warning"
                 ></textarea>
               </div>
 
@@ -261,14 +261,14 @@ const OrderCard = ({ order, onCompleteStage, onRequestRevert, isDepartmentView =
                 <button
                   type="button"
                   onClick={() => setIsRevertModalOpen(false)}
-                  className="px-4 py-2 bg-slate-800 text-slate-300 hover:bg-slate-700 rounded-xl text-xs"
+                  className="px-4 py-2 bg-subtle text-muted hover:bg-subtle rounded-xl text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs font-bold disabled:opacity-50"
+                  className="px-4 py-2 bg-warning hover:bg-warning text-ink rounded-xl text-xs font-bold disabled:opacity-50"
                 >
                   {submitting ? 'Submitting...' : 'Submit Revert Request'}
                 </button>

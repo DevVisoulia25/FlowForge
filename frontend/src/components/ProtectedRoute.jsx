@@ -7,10 +7,10 @@ const ProtectedRoute = ({ allowedRoles = ['owner', 'department'], requireSetup =
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900 text-indigo-400">
+      <div className="min-h-screen flex items-center justify-center bg-surface text-brand">
         <div className="flex flex-col items-center space-y-4">
-          <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-sm font-medium tracking-wide text-slate-400">Loading FlowForge...</p>
+          <div className="w-12 h-12 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-sm font-medium tracking-wide text-muted">Loading FlowForge...</p>
         </div>
       </div>
     );

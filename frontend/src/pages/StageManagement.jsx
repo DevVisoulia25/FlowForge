@@ -98,7 +98,7 @@ const StageManagement = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <Navbar />
 
       <div className="flex flex-1">
@@ -106,31 +106,31 @@ const StageManagement = () => {
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full space-y-6">
           <div>
-            <h1 className="text-2xl font-extrabold text-white tracking-tight">Production Workflow Stages</h1>
-            <p className="text-xs text-slate-400">Define the sequential stages through which orders move from start to finish</p>
+            <h1 className="text-2xl font-extrabold text-ink tracking-tight">Production Workflow Stages</h1>
+            <p className="text-xs text-muted">Define the sequential stages through which orders move from start to finish</p>
           </div>
 
           {error && (
-            <div className="p-3.5 bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-medium">
+            <div className="p-3.5 bg-danger/10 border border-danger/30 text-danger rounded-xl text-xs font-medium">
               {error}
             </div>
           )}
 
           {/* Create Stage Form */}
-          <div className="glass-panel p-5 rounded-2xl border border-slate-800">
+          <div className="glass-panel p-5 rounded-2xl border border-line">
             <form onSubmit={handleCreate} className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <input
                 type="text"
                 value={newStageName}
                 onChange={(e) => setNewStageName(e.target.value)}
                 placeholder="New Stage Name (e.g. Quality Inspection)"
-                className="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                className="bg-surface border border-line rounded-xl px-4 py-2.5 text-ink placeholder-muted focus:outline-none focus:border-brand"
               />
 
               <select
                 value={selectedDeptId}
                 onChange={(e) => setSelectedDeptId(e.target.value)}
-                className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-indigo-500"
+                className="bg-surface border border-line rounded-xl px-3 py-2.5 text-ink focus:outline-none focus:border-brand"
               >
                 {departments.map((d) => (
                   <option key={d._id} value={d._id}>
@@ -141,7 +141,7 @@ const StageManagement = () => {
 
               <button
                 type="submit"
-                className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl flex items-center justify-center space-x-1.5 shadow-lg shadow-indigo-600/20"
+                className="px-4 py-2.5 bg-brand hover:bg-brand/90 text-white font-bold rounded-xl flex items-center justify-center space-x-1.5 shadow-lg shadow-brand/20"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Stage</span>
@@ -150,39 +150,39 @@ const StageManagement = () => {
           </div>
 
           {/* Stage List */}
-          <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-3">
-            <h2 className="text-sm font-bold text-white flex items-center space-x-2">
-              <GitCommit className="w-4 h-4 text-indigo-400" />
+          <div className="glass-panel p-6 rounded-3xl border border-line space-y-3">
+            <h2 className="text-sm font-bold text-ink flex items-center space-x-2">
+              <GitCommit className="w-4 h-4 text-brand" />
               <span>Production Stage Sequence ({stages.length})</span>
             </h2>
 
             {loading ? (
-              <div className="py-8 text-center text-slate-400 text-xs animate-pulse">Loading stages...</div>
+              <div className="py-8 text-center text-muted text-xs animate-pulse">Loading stages...</div>
             ) : stages.length === 0 ? (
-              <p className="text-xs text-slate-500 text-center py-4">No stages defined yet.</p>
+              <p className="text-xs text-muted text-center py-4">No stages defined yet.</p>
             ) : (
               <div className="space-y-2">
                 {stages.map((stg, idx) => (
-                  <div key={stg._id} className="flex items-center justify-between bg-slate-900/70 p-3 rounded-xl border border-slate-800 text-xs">
+                  <div key={stg._id} className="flex items-center justify-between bg-surface p-3 rounded-xl border border-line text-xs">
                     <div className="flex items-center space-x-3">
                       <div className="flex flex-col space-y-1">
                         <button
                           onClick={() => handleReorder(idx, -1)}
                           disabled={idx === 0}
-                          className="text-slate-400 hover:text-white disabled:opacity-20"
+                          className="text-muted hover:text-ink disabled:opacity-20"
                         >
                           <MoveUp className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleReorder(idx, 1)}
                           disabled={idx === stages.length - 1}
-                          className="text-slate-400 hover:text-white disabled:opacity-20"
+                          className="text-muted hover:text-ink disabled:opacity-20"
                         >
                           <MoveDown className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
-                      <span className="font-mono font-bold text-indigo-400 text-xs">Stage #{idx + 1}</span>
+                      <span className="font-mono font-bold text-brand text-xs">Stage #{idx + 1}</span>
 
                       {editingId === stg._id ? (
                         <div className="flex items-center space-x-2">
@@ -190,12 +190,12 @@ const StageManagement = () => {
                             type="text"
                             value={editingName}
                             onChange={(e) => setEditingName(e.target.value)}
-                            className="bg-slate-950 border border-indigo-500 rounded-lg px-2.5 py-1 text-xs text-white"
+                            className="bg-canvas border border-brand rounded-lg px-2.5 py-1 text-xs text-ink"
                           />
                           <select
                             value={editingDeptId}
                             onChange={(e) => setEditingDeptId(e.target.value)}
-                            className="bg-slate-950 border border-indigo-500 rounded-lg px-2 py-1 text-xs text-white"
+                            className="bg-canvas border border-brand rounded-lg px-2 py-1 text-xs text-ink"
                           >
                             {departments.map((d) => (
                               <option key={d._id} value={d._id}>
@@ -206,8 +206,8 @@ const StageManagement = () => {
                         </div>
                       ) : (
                         <div>
-                          <span className="font-semibold text-slate-200">{stg.name}</span>
-                          <span className="ml-2 text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">
+                          <span className="font-semibold text-ink">{stg.name}</span>
+                          <span className="ml-2 text-[10px] bg-subtle text-muted px-2 py-0.5 rounded">
                             {stg.departmentId?.name || 'Department'}
                           </span>
                         </div>
@@ -218,7 +218,7 @@ const StageManagement = () => {
                       {editingId === stg._id ? (
                         <button
                           onClick={() => handleUpdate(stg._id)}
-                          className="p-1.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-500"
+                          className="p-1.5 bg-success text-ink rounded-lg hover:bg-success"
                         >
                           <Check className="w-4 h-4" />
                         </button>
@@ -229,7 +229,7 @@ const StageManagement = () => {
                             setEditingName(stg.name);
                             setEditingDeptId(stg.departmentId?._id || stg.departmentId);
                           }}
-                          className="p-1.5 text-slate-400 hover:text-indigo-400 hover:bg-slate-800 rounded-lg"
+                          className="p-1.5 text-muted hover:text-brand hover:bg-subtle rounded-lg"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
@@ -237,7 +237,7 @@ const StageManagement = () => {
 
                       <button
                         onClick={() => handleDelete(stg._id, stg.name)}
-                        className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg"
+                        className="p-1.5 text-muted hover:text-danger hover:bg-subtle rounded-lg"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

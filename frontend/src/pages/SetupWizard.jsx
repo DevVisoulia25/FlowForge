@@ -159,17 +159,17 @@ const SetupWizard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 p-4 sm:p-8 flex flex-col items-center justify-center">
-      <div className="w-full max-w-4xl glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl space-y-8">
+    <div className="min-h-screen bg-canvas p-4 sm:p-8 flex flex-col items-center justify-center">
+      <div className="w-full max-w-4xl glass-panel rounded-3xl p-6 sm:p-10 border border-line shadow-2xl space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-6">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+            <div className="w-12 h-12 rounded-2xl bg-brand flex items-center justify-center shadow-lg shadow-brand/20">
               <Factory className="w-7 h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-white">FlowForge Setup Wizard</h1>
-              <p className="text-xs text-slate-400">Configure your company's production workflow</p>
+              <h1 className="text-xl font-extrabold text-ink">FlowForge Setup Wizard</h1>
+              <p className="text-xs text-muted">Configure your company's production workflow</p>
             </div>
           </div>
 
@@ -180,10 +180,10 @@ const SetupWizard = () => {
                 key={i}
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                   step === i
-                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 ring-2 ring-indigo-400/50'
+                    ? 'bg-brand text-white shadow-lg shadow-brand/30 ring-2 ring-brand/50'
                     : step > i
-                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                    : 'bg-slate-800 text-slate-500'
+                    ? 'bg-success/20 text-success-ink border border-success/30'
+                    : 'bg-subtle text-muted'
                 }`}
               >
                 {step > i ? <CheckCircle className="w-4 h-4" /> : i}
@@ -193,7 +193,7 @@ const SetupWizard = () => {
         </div>
 
         {error && (
-          <div className="p-3 bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-medium">
+          <div className="p-3 bg-danger/10 border border-danger/30 text-danger rounded-xl text-xs font-medium">
             {error}
           </div>
         )}
@@ -201,56 +201,56 @@ const SetupWizard = () => {
         {/* STEP 1: Company Profile */}
         {step === 1 && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-indigo-400" />
+            <h2 className="text-base font-bold text-ink flex items-center gap-2">
+              <Building2 className="w-5 h-5 text-brand" />
               Step 1: Company Information
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Company Name *</label>
+                <label className="block font-medium text-muted mb-1">Company Name *</label>
                 <input
                   type="text"
                   value={companyInfo.name}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, name: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                  className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                 />
               </div>
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Industry</label>
+                <label className="block font-medium text-muted mb-1">Industry</label>
                 <input
                   type="text"
                   value={companyInfo.industry}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, industry: e.target.value })}
                   placeholder="e.g. Textile, PCB, Electronics, Printing"
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                  className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                 />
               </div>
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Working Hours</label>
+                <label className="block font-medium text-muted mb-1">Working Hours</label>
                 <input
                   type="text"
                   value={companyInfo.workingHours}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, workingHours: e.target.value })}
                   placeholder="08:00 - 17:00"
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                  className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                 />
               </div>
               <div>
-                <label className="block font-medium text-slate-300 mb-1">Phone</label>
+                <label className="block font-medium text-muted mb-1">Phone</label>
                 <input
                   type="text"
                   value={companyInfo.phone}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, phone: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                  className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block font-medium text-slate-300 mb-1">Factory Address</label>
+                <label className="block font-medium text-muted mb-1">Factory Address</label>
                 <input
                   type="text"
                   value={companyInfo.address}
                   onChange={(e) => setCompanyInfo({ ...companyInfo, address: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                  className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                 />
               </div>
             </div>
@@ -261,14 +261,14 @@ const SetupWizard = () => {
         {step === 2 && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-indigo-400" />
+              <h2 className="text-base font-bold text-ink flex items-center gap-2">
+                <Building2 className="w-5 h-5 text-brand" />
                 Step 2: Create Production Departments
               </h2>
               <button
                 type="button"
                 onClick={addDepartment}
-                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold flex items-center space-x-1"
+                className="px-3 py-1.5 bg-brand hover:bg-brand/90 text-white rounded-xl text-xs font-semibold flex items-center space-x-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Department</span>
@@ -277,18 +277,18 @@ const SetupWizard = () => {
             <div className="space-y-2">
               {departments.map((dept, idx) => (
                 <div key={idx} className="flex items-center space-x-2">
-                  <span className="w-6 text-xs text-slate-400 font-mono">{idx + 1}.</span>
+                  <span className="w-6 text-xs text-muted font-mono">{idx + 1}.</span>
                   <input
                     type="text"
                     value={dept.name}
                     onChange={(e) => updateDepartment(idx, e.target.value)}
                     placeholder="Department Name (e.g. Cutting, Assembly)"
-                    className="flex-1 bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white"
+                    className="flex-1 bg-surface border border-line rounded-xl p-2.5 text-xs text-ink"
                   />
                   <button
                     type="button"
                     onClick={() => removeDepartment(idx)}
-                    className="p-2.5 text-slate-400 hover:text-rose-400 rounded-xl hover:bg-slate-800"
+                    className="p-2.5 text-muted hover:text-danger rounded-xl hover:bg-subtle"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -302,14 +302,14 @@ const SetupWizard = () => {
         {step === 3 && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <GitCommit className="w-5 h-5 text-indigo-400" />
+              <h2 className="text-base font-bold text-ink flex items-center gap-2">
+                <GitCommit className="w-5 h-5 text-brand" />
                 Step 3: Arrange Production Stages
               </h2>
               <button
                 type="button"
                 onClick={addStage}
-                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold flex items-center space-x-1"
+                className="px-3 py-1.5 bg-brand hover:bg-brand/90 text-white rounded-xl text-xs font-semibold flex items-center space-x-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Stage</span>
@@ -317,13 +317,13 @@ const SetupWizard = () => {
             </div>
             <div className="space-y-2">
               {stages.map((stg, idx) => (
-                <div key={idx} className="flex items-center space-x-2 bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+                <div key={idx} className="flex items-center space-x-2 bg-surface p-2.5 rounded-xl border border-line">
                   <div className="flex flex-col space-y-1">
                     <button
                       type="button"
                       onClick={() => moveStage(idx, -1)}
                       disabled={idx === 0}
-                      className="text-slate-400 hover:text-white disabled:opacity-30"
+                      className="text-muted hover:text-ink disabled:opacity-30"
                     >
                       <MoveUp className="w-3.5 h-3.5" />
                     </button>
@@ -331,13 +331,13 @@ const SetupWizard = () => {
                       type="button"
                       onClick={() => moveStage(idx, 1)}
                       disabled={idx === stages.length - 1}
-                      className="text-slate-400 hover:text-white disabled:opacity-30"
+                      className="text-muted hover:text-ink disabled:opacity-30"
                     >
                       <MoveDown className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  <span className="w-6 text-xs text-indigo-400 font-mono font-bold text-center">
+                  <span className="w-6 text-xs text-brand font-mono font-bold text-center">
                     #{idx + 1}
                   </span>
 
@@ -346,13 +346,13 @@ const SetupWizard = () => {
                     value={stg.name}
                     onChange={(e) => updateStage(idx, 'name', e.target.value)}
                     placeholder="Stage Name (e.g. Solder Paste Printing)"
-                    className="flex-1 bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white"
+                    className="flex-1 bg-surface border border-line rounded-xl p-2 text-xs text-ink"
                   />
 
                   <select
                     value={stg.departmentName}
                     onChange={(e) => updateStage(idx, 'departmentName', e.target.value)}
-                    className="bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-white"
+                    className="bg-surface border border-line rounded-xl p-2 text-xs text-ink"
                   >
                     {departments.map((d, dIdx) => (
                       <option key={dIdx} value={d.name}>
@@ -364,7 +364,7 @@ const SetupWizard = () => {
                   <button
                     type="button"
                     onClick={() => removeStage(idx)}
-                    className="p-2 text-slate-400 hover:text-rose-400 rounded-xl hover:bg-slate-800"
+                    className="p-2 text-muted hover:text-danger rounded-xl hover:bg-subtle"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -377,14 +377,14 @@ const SetupWizard = () => {
         {/* STEP 4: Department Logins */}
         {step === 4 && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <UserCheck className="w-5 h-5 text-indigo-400" />
+            <h2 className="text-base font-bold text-ink flex items-center gap-2">
+              <UserCheck className="w-5 h-5 text-brand" />
               Step 4: Department Login Credentials
             </h2>
             <div className="space-y-3">
               {departmentLogins.map((login, idx) => (
-                <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-900/60 p-3 rounded-xl border border-slate-800 text-xs items-center">
-                  <div className="font-bold text-indigo-300 truncate">
+                <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-surface p-3 rounded-xl border border-line text-xs items-center">
+                  <div className="font-bold text-brand truncate">
                     {login.departmentName} Dept
                   </div>
                   <div>
@@ -397,7 +397,7 @@ const SetupWizard = () => {
                         setDepartmentLogins(updated);
                       }}
                       placeholder="Username"
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 text-white"
+                      className="w-full bg-surface border border-line rounded-xl p-2 text-ink"
                     />
                   </div>
                   <div>
@@ -410,7 +410,7 @@ const SetupWizard = () => {
                         setDepartmentLogins(updated);
                       }}
                       placeholder="Password"
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 text-white"
+                      className="w-full bg-surface border border-line rounded-xl p-2 text-ink"
                     />
                   </div>
                 </div>
@@ -420,12 +420,12 @@ const SetupWizard = () => {
         )}
 
         {/* Controls */}
-        <div className="flex items-center justify-between pt-6 border-t border-slate-800">
+        <div className="flex items-center justify-between pt-6 border-t border-line">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => setStep(step - 1)}
-              className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold flex items-center space-x-1.5"
+              className="px-4 py-2.5 bg-subtle hover:bg-subtle text-muted rounded-xl text-xs font-semibold flex items-center space-x-1.5"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -436,7 +436,7 @@ const SetupWizard = () => {
             <button
               type="button"
               onClick={handleNext}
-              className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-lg shadow-indigo-600/20"
+              className="px-5 py-2.5 bg-brand hover:bg-brand/90 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-lg shadow-brand/20"
             >
               <span>Next Step</span>
               <ArrowRight className="w-4 h-4" />
@@ -446,7 +446,7 @@ const SetupWizard = () => {
               type="button"
               onClick={handleFinish}
               disabled={submitting}
-              className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-lg shadow-emerald-600/20 disabled:opacity-50"
+              className="px-6 py-2.5 bg-success hover:bg-success text-ink rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-lg shadow-success/20 disabled:opacity-50"
             >
               <span>{submitting ? 'Finalizing Setup...' : 'Finish Setup & Open Dashboard'}</span>
               <CheckCircle className="w-4 h-4" />

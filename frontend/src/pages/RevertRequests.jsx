@@ -51,7 +51,7 @@ const RevertRequests = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <Navbar />
 
       <div className="flex flex-1">
@@ -60,8 +60,8 @@ const RevertRequests = () => {
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-extrabold text-white tracking-tight">Order Revert Approvals</h1>
-              <p className="text-xs text-slate-400">Review and authorize stage reversal requests submitted by departments</p>
+              <h1 className="text-2xl font-extrabold text-ink tracking-tight">Order Revert Approvals</h1>
+              <p className="text-xs text-muted">Review and authorize stage reversal requests submitted by departments</p>
             </div>
 
             <div className="flex items-center space-x-2">
@@ -71,8 +71,8 @@ const RevertRequests = () => {
                   onClick={() => setStatusFilter(st)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     statusFilter === st
-                      ? 'bg-amber-600 text-white shadow-md shadow-amber-600/20'
-                      : 'bg-slate-800 text-slate-400 hover:text-white'
+                      ? 'bg-warning text-ink shadow-md shadow-warning/20'
+                      : 'bg-subtle text-muted hover:text-ink'
                   }`}
                 >
                   {st === '' ? 'All Requests' : st}
@@ -81,50 +81,50 @@ const RevertRequests = () => {
             </div>
           </div>
 
-          <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-            <h2 className="text-sm font-bold text-white flex items-center space-x-2">
-              <RotateCcw className="w-4 h-4 text-amber-400" />
+          <div className="glass-panel p-6 rounded-3xl border border-line space-y-4">
+            <h2 className="text-sm font-bold text-ink flex items-center space-x-2">
+              <RotateCcw className="w-4 h-4 text-warning-ink" />
               <span>Revert Requests Queue ({requests.length})</span>
             </h2>
 
             {loading ? (
-              <div className="py-12 text-center text-slate-400 text-xs animate-pulse">Loading revert requests...</div>
+              <div className="py-12 text-center text-muted text-xs animate-pulse">Loading revert requests...</div>
             ) : requests.length === 0 ? (
               <div className="text-center py-12 space-y-2">
-                <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-                <p className="text-sm font-bold text-slate-300">No Revert Requests Found</p>
-                <p className="text-xs text-slate-500">There are no {statusFilter.toLowerCase()} stage reversal requests.</p>
+                <CheckCircle2 className="w-10 h-10 text-success-ink mx-auto" />
+                <p className="text-sm font-bold text-muted">No Revert Requests Found</p>
+                <p className="text-xs text-muted">There are no {statusFilter.toLowerCase()} stage reversal requests.</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {requests.map((req) => (
                   <div
                     key={req._id}
-                    className="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs"
+                    className="bg-surface p-5 rounded-2xl border border-line flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs"
                   >
                     <div className="space-y-2 flex-1">
                       <div className="flex items-center space-x-2">
-                        <span className="font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+                        <span className="font-mono font-bold text-brand bg-brand/10 px-2 py-0.5 rounded border border-brand/20">
                           #{req.orderNumber}
                         </span>
-                        <span className="font-bold text-white">{req.departmentName} Dept</span>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="font-bold text-ink">{req.departmentName} Dept</span>
+                        <span className="text-[10px] text-muted">
                           by {req.requestedByName || 'User'}
                         </span>
                       </div>
 
-                      <div className="flex items-center space-x-2 text-slate-300 font-medium">
-                        <span>Current: <strong className="text-slate-200">{req.currentStageName}</strong></span>
+                      <div className="flex items-center space-x-2 text-muted font-medium">
+                        <span>Current: <strong className="text-ink">{req.currentStageName}</strong></span>
                         <span>&rarr;</span>
-                        <span>Request Return To: <strong className="text-amber-400">{req.requestedPreviousStageName}</strong></span>
+                        <span>Request Return To: <strong className="text-warning-ink">{req.requestedPreviousStageName}</strong></span>
                       </div>
 
-                      <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 text-slate-300 flex items-start space-x-2">
-                        <MessageSquare className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                      <div className="bg-subtle p-3 rounded-xl border border-line text-muted flex items-start space-x-2">
+                        <MessageSquare className="w-4 h-4 text-warning-ink flex-shrink-0 mt-0.5" />
                         <p className="italic text-xs">"{req.reason}"</p>
                       </div>
 
-                      <p className="text-[10px] text-slate-500">
+                      <p className="text-[10px] text-muted">
                         Requested on: {new Date(req.createdAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}
                       </p>
                     </div>
@@ -136,7 +136,7 @@ const RevertRequests = () => {
                           <button
                             onClick={() => handleReject(req._id)}
                             disabled={submittingId === req._id}
-                            className="px-4 py-2 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-colors disabled:opacity-50"
+                            className="px-4 py-2 bg-danger/20 hover:bg-danger/30 text-danger border border-danger/30 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition-colors disabled:opacity-50"
                           >
                             <XCircle className="w-4 h-4" />
                             <span>Reject</span>
@@ -145,7 +145,7 @@ const RevertRequests = () => {
                           <button
                             onClick={() => handleApprove(req._id)}
                             disabled={submittingId === req._id}
-                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-lg shadow-emerald-600/20 transition-all disabled:opacity-50"
+                            className="px-4 py-2 bg-success hover:bg-success text-ink font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-lg shadow-success/20 transition-all disabled:opacity-50"
                           >
                             <CheckCircle2 className="w-4 h-4" />
                             <span>Approve Revert</span>
@@ -153,7 +153,7 @@ const RevertRequests = () => {
                         </>
                       ) : (
                         <span className={`text-xs font-bold px-3 py-1.5 rounded-xl border ${
-                          req.status === 'Approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+                          req.status === 'Approved' ? 'bg-success/20 text-success-ink border-success/30' : 'bg-danger/20 text-danger border-danger/30'
                         }`}>
                           {req.status}
                         </span>

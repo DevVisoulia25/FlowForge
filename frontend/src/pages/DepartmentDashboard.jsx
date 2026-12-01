@@ -63,44 +63,44 @@ const DepartmentDashboard = () => {
   });
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <Navbar onSearch={handleSearch} />
 
       <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
         {/* Department Banner Header */}
-        <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-indigo-500/20 bg-gradient-to-r from-indigo-950/40 via-slate-900 to-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-brand/20 bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-              <Workflow className="w-8 h-8 text-white" />
+            <div className="w-14 h-14 rounded-2xl bg-brand flex items-center justify-center shadow-lg shadow-brand/30">
+              <Workflow className="w-8 h-8 text-ink" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] uppercase font-bold bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30">
+                <span className="text-[10px] uppercase font-bold bg-brand/20 text-brand px-2 py-0.5 rounded border border-brand/30">
                   {company?.name}
                 </span>
-                <span className="text-[10px] uppercase font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">
+                <span className="text-[10px] uppercase font-bold bg-success/20 text-success-ink px-2 py-0.5 rounded border border-success/30">
                   Active Station
                 </span>
               </div>
-              <h1 className="text-2xl font-extrabold text-white mt-1">{deptName} Workstation</h1>
-              <p className="text-xs text-slate-400">
+              <h1 className="text-2xl font-extrabold text-ink mt-1">{deptName} Workstation</h1>
+              <p className="text-xs text-muted">
                 Displaying orders currently assigned to {deptName}
               </p>
             </div>
           </div>
 
           <div className="flex items-center space-x-3">
-            <div className="bg-slate-900/90 px-4 py-2 rounded-2xl border border-slate-800 flex items-center space-x-2">
-              <Boxes className="w-5 h-5 text-indigo-400" />
+            <div className="bg-surface px-4 py-2 rounded-2xl border border-line flex items-center space-x-2">
+              <Boxes className="w-5 h-5 text-brand" />
               <div>
-                <p className="text-[10px] text-slate-400 font-semibold">Station Load</p>
-                <p className="text-base font-extrabold text-white">{orders.length} Orders</p>
+                <p className="text-[10px] text-muted font-semibold">Station Load</p>
+                <p className="text-base font-extrabold text-ink">{orders.length} Orders</p>
               </div>
             </div>
 
             <button
               onClick={fetchDepartmentOrders}
-              className="p-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-2xl transition-colors border border-slate-700"
+              className="p-3 bg-subtle hover:bg-subtle text-ink rounded-2xl transition-colors border border-line"
               title="Refresh Department Orders"
             >
               <RefreshCw className="w-4 h-4" />
@@ -110,13 +110,13 @@ const DepartmentDashboard = () => {
 
         {/* My Urgent Orders Section (if any) */}
         {urgentOrders.length > 0 && (
-          <div className="glass-panel p-6 rounded-3xl border border-rose-500/30 bg-rose-950/10 space-y-4">
+          <div className="glass-panel p-6 rounded-3xl border border-danger/30 bg-danger/10 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <ShieldAlert className="w-5 h-5 text-rose-400" />
-                <h2 className="text-sm font-extrabold text-white">My Urgent Orders ({urgentOrders.length})</h2>
+                <ShieldAlert className="w-5 h-5 text-danger" />
+                <h2 className="text-sm font-extrabold text-ink">My Urgent Orders ({urgentOrders.length})</h2>
               </div>
-              <span className="text-xs text-rose-300 font-semibold">High Priority or Due Soon</span>
+              <span className="text-xs text-danger font-semibold">High Priority or Due Soon</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -136,24 +136,24 @@ const DepartmentDashboard = () => {
         {/* Workstation Queue */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-white flex items-center space-x-2">
-              <Clock className="w-5 h-5 text-indigo-400" />
+            <h2 className="text-base font-bold text-ink flex items-center space-x-2">
+              <Clock className="w-5 h-5 text-brand" />
               <span>Assigned Station Queue</span>
             </h2>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-muted">
               Orders move automatically when completed or reverted
             </span>
           </div>
 
           {loading ? (
-            <div className="py-16 text-center text-slate-400 text-xs font-medium animate-pulse">
+            <div className="py-16 text-center text-muted text-xs font-medium animate-pulse">
               Loading workstation queue...
             </div>
           ) : orders.length === 0 ? (
-            <div className="glass-panel p-12 text-center rounded-3xl border border-slate-800 space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
-              <h3 className="text-base font-bold text-white">Queue Empty!</h3>
-              <p className="text-xs text-slate-400">
+            <div className="glass-panel p-12 text-center rounded-3xl border border-line space-y-3">
+              <CheckCircle2 className="w-12 h-12 text-success-ink mx-auto" />
+              <h3 className="text-base font-bold text-ink">Queue Empty!</h3>
+              <p className="text-xs text-muted">
                 No orders are currently waiting in {deptName}. New orders will automatically appear here.
               </p>
             </div>

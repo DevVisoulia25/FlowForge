@@ -73,9 +73,9 @@ const OrderDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      <div className="min-h-screen bg-canvas text-ink flex flex-col">
         <Navbar />
-        <div className="flex-1 flex items-center justify-center text-slate-400 text-xs animate-pulse">
+        <div className="flex-1 flex items-center justify-center text-muted text-xs animate-pulse">
           Loading order details & workflow history...
         </div>
       </div>
@@ -84,9 +84,9 @@ const OrderDetail = () => {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      <div className="min-h-screen bg-canvas text-ink flex flex-col">
         <Navbar />
-        <div className="flex-1 flex items-center justify-center text-slate-400 text-xs">
+        <div className="flex-1 flex items-center justify-center text-muted text-xs">
           Order not found.
         </div>
       </div>
@@ -94,7 +94,7 @@ const OrderDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <Navbar />
 
       <div className="flex flex-1">
@@ -105,7 +105,7 @@ const OrderDetail = () => {
           <div className="flex items-center justify-between">
             <button
               onClick={() => navigate(-1)}
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold flex items-center space-x-1 transition-colors border border-slate-700"
+              className="px-3 py-1.5 bg-subtle hover:bg-subtle text-muted rounded-xl text-xs font-semibold flex items-center space-x-1 transition-colors border border-line"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -114,7 +114,7 @@ const OrderDetail = () => {
             <div className="flex items-center space-x-2">
               <button
                 onClick={handleDeleteOrder}
-                className="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 rounded-xl text-xs font-semibold flex items-center space-x-1"
+                className="px-3 py-1.5 bg-danger/20 hover:bg-danger/30 text-danger border border-danger/30 rounded-xl text-xs font-semibold flex items-center space-x-1"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>Delete Order</span>
@@ -123,67 +123,67 @@ const OrderDetail = () => {
           </div>
 
           {/* Order Header Card */}
-          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-line space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-6">
               <div>
-                <span className="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg border border-indigo-500/20">
+                <span className="text-xs font-mono font-bold text-brand bg-brand/10 px-2.5 py-1 rounded-lg border border-brand/20">
                   Order #{order.orderNumber}
                 </span>
-                <h1 className="text-2xl font-extrabold text-white mt-2">{order.productName}</h1>
-                <p className="text-xs text-slate-400 mt-0.5">Customer: <strong className="text-slate-200">{order.customerName}</strong></p>
+                <h1 className="text-2xl font-extrabold text-ink mt-2">{order.productName}</h1>
+                <p className="text-xs text-muted mt-0.5">Customer: <strong className="text-ink">{order.customerName}</strong></p>
               </div>
 
               <div className="flex flex-col items-start sm:items-end space-y-2">
                 <span className={`text-xs font-bold px-3 py-1 rounded-full border ${
-                  order.status === 'Completed' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' :
-                  order.status === 'Delayed' ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' :
-                  'bg-indigo-500/20 text-indigo-300 border-indigo-500/30'
+                  order.status === 'Completed' ? 'bg-success/20 text-success-ink border-success/30' :
+                  order.status === 'Delayed' ? 'bg-danger/20 text-danger border-danger/30' :
+                  'bg-brand/20 text-brand border-brand/30'
                 }`}>
                   Status: {order.status}
                 </span>
-                <p className="text-xs text-slate-400">
-                  Priority: <strong className="text-amber-400">{order.priority}</strong>
+                <p className="text-xs text-muted">
+                  Priority: <strong className="text-warning-ink">{order.priority}</strong>
                 </p>
               </div>
             </div>
 
             {/* Metadata Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-              <div className="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
-                <p className="text-slate-400 text-[10px]">Quantity</p>
-                <p className="text-lg font-bold text-white mt-0.5">{order.quantity} units</p>
+              <div className="bg-surface p-3.5 rounded-2xl border border-line">
+                <p className="text-muted text-[10px]">Quantity</p>
+                <p className="text-lg font-bold text-ink mt-0.5">{order.quantity} units</p>
               </div>
 
-              <div className="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
-                <p className="text-slate-400 text-[10px]">Current Stage</p>
-                <p className="text-sm font-bold text-indigo-400 mt-0.5">{order.currentStageId?.name || 'Processing'}</p>
+              <div className="bg-surface p-3.5 rounded-2xl border border-line">
+                <p className="text-muted text-[10px]">Current Stage</p>
+                <p className="text-sm font-bold text-brand mt-0.5">{order.currentStageId?.name || 'Processing'}</p>
               </div>
 
-              <div className="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
-                <p className="text-slate-400 text-[10px]">Current Department</p>
-                <p className="text-sm font-bold text-emerald-400 mt-0.5">{order.currentDepartmentId?.name || 'Department'}</p>
+              <div className="bg-surface p-3.5 rounded-2xl border border-line">
+                <p className="text-muted text-[10px]">Current Department</p>
+                <p className="text-sm font-bold text-success-ink mt-0.5">{order.currentDepartmentId?.name || 'Department'}</p>
               </div>
 
-              <div className="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
-                <p className="text-slate-400 text-[10px]">Due Date</p>
-                <p className="text-sm font-bold text-white mt-0.5">
+              <div className="bg-surface p-3.5 rounded-2xl border border-line">
+                <p className="text-muted text-[10px]">Due Date</p>
+                <p className="text-sm font-bold text-ink mt-0.5">
                   {new Date(order.dueDate).toLocaleDateString([], { dateStyle: 'medium' })}
                 </p>
               </div>
             </div>
 
             {order.remarks && (
-              <div className="bg-slate-900/40 p-4 rounded-2xl border border-slate-800/80 text-xs">
-                <p className="font-semibold text-slate-300">Order Notes & Instructions:</p>
-                <p className="text-slate-400 mt-1 italic">{order.remarks}</p>
+              <div className="bg-surface p-4 rounded-2xl border border-line text-xs">
+                <p className="font-semibold text-muted">Order Notes & Instructions:</p>
+                <p className="text-muted mt-1 italic">{order.remarks}</p>
               </div>
             )}
           </div>
 
           {/* Visual Workflow Progress Stepper */}
-          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center space-x-2">
-              <Boxes className="w-5 h-5 text-indigo-400" />
+          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-line space-y-4">
+            <h2 className="text-base font-bold text-ink flex items-center space-x-2">
+              <Boxes className="w-5 h-5 text-brand" />
               <span>Production Stage Progress</span>
             </h2>
             <StageStepper
@@ -195,9 +195,9 @@ const OrderDetail = () => {
 
           {/* Stage Completion Action Box (If order is active) */}
           {order.status !== 'Completed' && (
-            <div className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-gradient-to-r from-indigo-950/30 to-slate-900 space-y-4">
-              <h3 className="text-sm font-bold text-white flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <div className="glass-panel p-6 rounded-3xl border border-brand/30 bg-surface space-y-4">
+              <h3 className="text-sm font-bold text-ink flex items-center space-x-2">
+                <CheckCircle2 className="w-4 h-4 text-success-ink" />
                 <span>Complete Stage & Move Order</span>
               </h3>
               <div className="flex flex-col sm:flex-row gap-3">
@@ -206,12 +206,12 @@ const OrderDetail = () => {
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
                   placeholder="Optional stage remarks (e.g. Quality check passed 100%)"
-                  className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                  className="flex-1 bg-surface border border-line rounded-xl px-4 py-2.5 text-xs text-ink placeholder-muted focus:outline-none focus:border-brand"
                 />
                 <button
                   onClick={handleCompleteStage}
                   disabled={completing}
-                  className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs shadow-lg shadow-indigo-600/20 transition-all disabled:opacity-50"
+                  className="px-5 py-2.5 bg-brand hover:bg-brand/90 text-white font-bold rounded-xl text-xs shadow-lg shadow-brand/20 transition-all disabled:opacity-50"
                 >
                   {completing ? 'Advancing Stage...' : 'Complete Stage'}
                 </button>
@@ -220,28 +220,28 @@ const OrderDetail = () => {
           )}
 
           {/* Stage History Timeline Log */}
-          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center space-x-2">
-              <History className="w-5 h-5 text-amber-400" />
+          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-line space-y-4">
+            <h2 className="text-base font-bold text-ink flex items-center space-x-2">
+              <History className="w-5 h-5 text-warning-ink" />
               <span>Complete Audit Timeline</span>
             </h2>
 
             <div className="space-y-3">
               {order.stageHistory && order.stageHistory.length > 0 ? (
                 order.stageHistory.map((item, idx) => (
-                  <div key={idx} className="bg-slate-900/60 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div key={idx} className="bg-surface p-4 rounded-2xl border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                     <div>
                       <div className="flex items-center space-x-2">
-                        <span className="font-bold text-indigo-400">{item.stageName}</span>
-                        <span className="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">
+                        <span className="font-bold text-brand">{item.stageName}</span>
+                        <span className="text-[10px] bg-subtle text-muted px-2 py-0.5 rounded">
                           {item.departmentName}
                         </span>
                       </div>
-                      <p className="text-slate-400 text-[11px] mt-1">
+                      <p className="text-muted text-[11px] mt-1">
                         Entered: {new Date(item.enteredAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}
                       </p>
                       {item.remarks && (
-                        <p className="text-slate-300 italic text-[11px] mt-1 bg-slate-950/40 p-2 rounded-lg border border-slate-850">
+                        <p className="text-muted italic text-[11px] mt-1 bg-subtle p-2 rounded-lg border border-line">
                           "{item.remarks}"
                         </p>
                       )}
@@ -250,19 +250,19 @@ const OrderDetail = () => {
                     <div className="sm:text-right">
                       {item.completedAt ? (
                         <div>
-                          <span className="text-emerald-400 font-semibold text-[11px] block">✓ Completed</span>
-                          <span className="text-slate-400 text-[10px]">
+                          <span className="text-success-ink font-semibold text-[11px] block">✓ Completed</span>
+                          <span className="text-muted text-[10px]">
                             By {item.completedByName || 'Dept User'} on {new Date(item.completedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
                       ) : (
-                        <span className="text-amber-400 font-semibold text-[11px] animate-pulse">● Currently In Progress</span>
+                        <span className="text-warning-ink font-semibold text-[11px] animate-pulse">● Currently In Progress</span>
                       )}
                     </div>
                   </div>
                 ))
               ) : (
-                <p className="text-xs text-slate-500 text-center py-4">No stage history recorded yet.</p>
+                <p className="text-xs text-muted text-center py-4">No stage history recorded yet.</p>
               )}
             </div>
           </div>

@@ -99,7 +99,7 @@ const AccountSettings = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <Navbar />
 
       <div className="flex flex-1">
@@ -107,18 +107,18 @@ const AccountSettings = () => {
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto w-full space-y-6">
           <div>
-            <h1 className="text-2xl font-extrabold text-white tracking-tight">Account Management</h1>
-            <p className="text-xs text-slate-400">Manage owner login security and department accounts</p>
+            <h1 className="text-2xl font-extrabold text-ink tracking-tight">Account Management</h1>
+            <p className="text-xs text-muted">Manage owner login security and department accounts</p>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="flex items-center space-x-2 border-b border-slate-800 pb-1">
+          <div className="flex items-center space-x-2 border-b border-line pb-1">
             <button
               onClick={() => setActiveTab('owner')}
               className={`px-4 py-2 text-xs font-bold rounded-t-xl transition-all ${
                 activeTab === 'owner'
-                  ? 'bg-slate-900 text-indigo-400 border-t-2 border-indigo-500'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-surface text-brand border-t-2 border-brand'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Owner Account & Security
@@ -127,8 +127,8 @@ const AccountSettings = () => {
               onClick={() => setActiveTab('departments')}
               className={`px-4 py-2 text-xs font-bold rounded-t-xl transition-all ${
                 activeTab === 'departments'
-                  ? 'bg-slate-900 text-indigo-400 border-t-2 border-indigo-500'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-surface text-brand border-t-2 border-brand'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Department Logins ({deptAccounts.length})
@@ -137,21 +137,21 @@ const AccountSettings = () => {
 
           {/* TAB 1: Owner Settings */}
           {activeTab === 'owner' && (
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
-              <h2 className="text-sm font-bold text-white flex items-center space-x-2">
-                <UserCog className="w-4 h-4 text-indigo-400" />
+            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-line space-y-6">
+              <h2 className="text-sm font-bold text-ink flex items-center space-x-2">
+                <UserCog className="w-4 h-4 text-brand" />
                 <span>Company Owner Profile & Security</span>
               </h2>
 
               {ownerMsg && (
-                <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs flex items-center space-x-2 font-medium">
-                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                <div className="p-3.5 bg-success/10 border border-success/30 text-success-ink rounded-xl text-xs flex items-center space-x-2 font-medium">
+                  <CheckCircle className="w-4 h-4 text-success-ink" />
                   <span>{ownerMsg}</span>
                 </div>
               )}
 
               {ownerErr && (
-                <div className="p-3.5 bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-medium">
+                <div className="p-3.5 bg-danger/10 border border-danger/30 text-danger rounded-xl text-xs font-medium">
                   {ownerErr}
                 </div>
               )}
@@ -159,63 +159,63 @@ const AccountSettings = () => {
               <form onSubmit={handleOwnerSubmit} className="space-y-4 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-semibold text-slate-300 mb-1.5">Owner Full Name</label>
+                    <label className="block font-semibold text-muted mb-1.5">Owner Full Name</label>
                     <input
                       type="text"
                       required
                       value={ownerData.name}
                       onChange={(e) => setOwnerData({ ...ownerData, name: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                      className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-slate-300 mb-1.5">Username (Must be unique globally)</label>
+                    <label className="block font-semibold text-muted mb-1.5">Username (Must be unique globally)</label>
                     <input
                       type="text"
                       required
                       value={ownerData.username}
                       onChange={(e) => setOwnerData({ ...ownerData, username: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                      className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                     />
                   </div>
                 </div>
 
-                <div className="border-t border-slate-800 pt-4 space-y-3">
-                  <h3 className="font-bold text-slate-300 text-xs flex items-center space-x-1.5">
-                    <Key className="w-4 h-4 text-amber-400" />
+                <div className="border-t border-line pt-4 space-y-3">
+                  <h3 className="font-bold text-muted text-xs flex items-center space-x-1.5">
+                    <Key className="w-4 h-4 text-warning-ink" />
                     <span>Change Password</span>
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="block font-medium text-slate-400 mb-1">Current Password</label>
+                      <label className="block font-medium text-muted mb-1">Current Password</label>
                       <input
                         type="password"
                         value={ownerData.currentPassword}
                         onChange={(e) => setOwnerData({ ...ownerData, currentPassword: e.target.value })}
                         placeholder="Current password"
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                        className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                       />
                     </div>
                     <div>
-                      <label className="block font-medium text-slate-400 mb-1">New Password</label>
+                      <label className="block font-medium text-muted mb-1">New Password</label>
                       <input
                         type="password"
                         value={ownerData.newPassword}
                         onChange={(e) => setOwnerData({ ...ownerData, newPassword: e.target.value })}
                         placeholder="New password"
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                        className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                       />
                     </div>
                     <div>
-                      <label className="block font-medium text-slate-400 mb-1">Confirm New Password</label>
+                      <label className="block font-medium text-muted mb-1">Confirm New Password</label>
                       <input
                         type="password"
                         value={ownerData.confirmPassword}
                         onChange={(e) => setOwnerData({ ...ownerData, confirmPassword: e.target.value })}
                         placeholder="Confirm password"
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-white"
+                        className="w-full bg-surface border border-line rounded-xl p-2.5 text-ink"
                       />
                     </div>
                   </div>
@@ -225,7 +225,7 @@ const AccountSettings = () => {
                   <button
                     type="submit"
                     disabled={ownerLoading}
-                    className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-lg shadow-indigo-600/20 disabled:opacity-50"
+                    className="px-6 py-2.5 bg-brand hover:bg-brand/90 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow-lg shadow-brand/20 disabled:opacity-50"
                   >
                     <Save className="w-4 h-4" />
                     <span>{ownerLoading ? 'Saving...' : 'Update Owner Account'}</span>
@@ -237,53 +237,53 @@ const AccountSettings = () => {
 
           {/* TAB 2: Department Logins */}
           {activeTab === 'departments' && (
-            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+            <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-line space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-white flex items-center space-x-2">
-                  <Building2 className="w-4 h-4 text-indigo-400" />
+                <h2 className="text-sm font-bold text-ink flex items-center space-x-2">
+                  <Building2 className="w-4 h-4 text-brand" />
                   <span>Department Account Credentials & Reset</span>
                 </h2>
                 <button
                   onClick={fetchDeptAccounts}
-                  className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-colors border border-slate-700"
+                  className="p-2 bg-subtle hover:bg-subtle text-muted rounded-xl transition-colors border border-line"
                 >
                   <RefreshCw className="w-4 h-4" />
                 </button>
               </div>
 
               {deptMsg && (
-                <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs flex items-center space-x-2 font-medium">
-                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                <div className="p-3.5 bg-success/10 border border-success/30 text-success-ink rounded-xl text-xs flex items-center space-x-2 font-medium">
+                  <CheckCircle className="w-4 h-4 text-success-ink" />
                   <span>{deptMsg}</span>
                 </div>
               )}
 
               {deptErr && (
-                <div className="p-3.5 bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-medium">
+                <div className="p-3.5 bg-danger/10 border border-danger/30 text-danger rounded-xl text-xs font-medium">
                   {deptErr}
                 </div>
               )}
 
               {deptLoading ? (
-                <p className="text-xs text-slate-400 text-center py-6 animate-pulse">Loading department logins...</p>
+                <p className="text-xs text-muted text-center py-6 animate-pulse">Loading department logins...</p>
               ) : (
                 <div className="space-y-4">
                   {deptAccounts.map((u) => {
                     const data = deptEditData[u._id] || { username: u.username, newPassword: '', departmentName: u.departmentId?.name || '' };
                     return (
-                      <div key={u._id} className="bg-slate-900/60 p-4 rounded-2xl border border-slate-800 space-y-3 text-xs">
+                      <div key={u._id} className="bg-surface p-4 rounded-2xl border border-line space-y-3 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-indigo-400 text-sm">
+                          <span className="font-bold text-brand text-sm">
                             {u.departmentId?.name || u.name}
                           </span>
-                          <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">
+                          <span className="text-[10px] bg-subtle text-muted px-2 py-0.5 rounded">
                             Department Login
                           </span>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           <div>
-                            <label className="block text-slate-400 mb-1">Username</label>
+                            <label className="block text-muted mb-1">Username</label>
                             <input
                               type="text"
                               value={data.username}
@@ -293,12 +293,12 @@ const AccountSettings = () => {
                                   [u._id]: { ...data, username: e.target.value }
                                 })
                               }
-                              className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white"
+                              className="w-full bg-canvas border border-line rounded-xl p-2 text-ink"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-slate-400 mb-1">Reset Password (Enter New)</label>
+                            <label className="block text-muted mb-1">Reset Password (Enter New)</label>
                             <input
                               type="password"
                               value={data.newPassword}
@@ -309,12 +309,12 @@ const AccountSettings = () => {
                                 })
                               }
                               placeholder="Type new password"
-                              className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white"
+                              className="w-full bg-canvas border border-line rounded-xl p-2 text-ink"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-slate-400 mb-1">Department Name</label>
+                            <label className="block text-muted mb-1">Department Name</label>
                             <input
                               type="text"
                               value={data.departmentName}
@@ -324,7 +324,7 @@ const AccountSettings = () => {
                                   [u._id]: { ...data, departmentName: e.target.value }
                                 })
                               }
-                              className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white"
+                              className="w-full bg-canvas border border-line rounded-xl p-2 text-ink"
                             />
                           </div>
                         </div>
@@ -333,7 +333,7 @@ const AccountSettings = () => {
                           <button
                             type="button"
                             onClick={() => handleDeptUpdate(u._id)}
-                            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs shadow-md shadow-indigo-600/20 flex items-center space-x-1"
+                            className="px-4 py-2 bg-brand hover:bg-brand/90 text-white font-bold rounded-xl text-xs shadow-md shadow-brand/20 flex items-center space-x-1"
                           >
                             <Save className="w-3.5 h-3.5" />
                             <span>Save Changes</span>

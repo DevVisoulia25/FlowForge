@@ -40,10 +40,10 @@ const Sidebar = () => {
   const links = isOwner ? ownerLinks : deptLinks;
 
   return (
-    <aside className="w-64 bg-slate-900/60 border-r border-slate-800 flex-shrink-0 flex flex-col justify-between hidden md:flex min-h-[calc(100vh-4rem)] p-4">
+    <aside className="w-64 bg-ink border-r border-ink flex-shrink-0 flex flex-col justify-between hidden md:flex min-h-[calc(100vh-4rem)] p-4">
       <div className="space-y-6">
-        <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Main Navigation
+        <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-canvas/70">
+          Production Workspace
         </div>
         <nav className="space-y-1">
           {links.map((link) => {
@@ -55,8 +55,8 @@ const Sidebar = () => {
                 className={({ isActive }) =>
                   `flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
                     isActive
-                      ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                      ? 'bg-brand text-white border border-brand shadow-sm'
+                      : 'text-canvas/70 hover:text-white hover:bg-white/10'
                   }`
                 }
               >
@@ -68,9 +68,9 @@ const Sidebar = () => {
         </nav>
       </div>
 
-      <div className="glass-panel p-3.5 rounded-xl border border-slate-800 text-xs">
-        <p className="text-slate-400 text-[10px]">FlowForge Tracking Engine</p>
-        <p className="text-slate-300 font-medium mt-0.5">Localhost v1.0.0</p>
+      <div className="bg-white/5 p-3.5 rounded-xl border border-white/15 text-xs">
+        <p className="text-canvas/70 text-[10px]">FlowForge Tracking Engine</p>
+        <p className="text-canvas/70 font-medium mt-0.5">Your production, connected.</p>
       </div>
     </aside>
   );

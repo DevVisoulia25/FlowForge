@@ -25,10 +25,10 @@ const StageStepper = ({ stages = [], orderHistory = [], currentStageId }) => {
             >
               {/* Connector line for horizontal view */}
               {idx < stages.length - 1 && (
-                <div className="hidden md:block absolute top-5 left-1/2 w-full h-0.5 bg-slate-800 -z-10">
+                <div className="hidden md:block absolute top-5 left-1/2 w-full h-0.5 bg-subtle -z-10">
                   <div
                     className={`h-full transition-all duration-500 ${
-                      isCompleted ? 'bg-emerald-500' : 'bg-transparent'
+                      isCompleted ? 'bg-success' : 'bg-transparent'
                     }`}
                   ></div>
                 </div>
@@ -38,10 +38,10 @@ const StageStepper = ({ stages = [], orderHistory = [], currentStageId }) => {
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all ${
                   isCompleted
-                    ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400 shadow-lg shadow-emerald-500/20'
+                    ? 'bg-success/20 border-success text-success-ink shadow-lg shadow-success/20'
                     : isCurrent
-                    ? 'bg-indigo-600 border-indigo-400 text-white animate-pulse shadow-lg shadow-indigo-500/30'
-                    : 'bg-slate-900 border-slate-700 text-slate-500'
+                    ? 'bg-brand border-brand text-white animate-pulse shadow-lg shadow-brand/30'
+                    : 'bg-surface border-line text-muted'
                 }`}
               >
                 {isCompleted ? (
@@ -57,24 +57,24 @@ const StageStepper = ({ stages = [], orderHistory = [], currentStageId }) => {
               <div className="mt-2 md:text-center">
                 <p
                   className={`text-xs font-bold ${
-                    isCurrent ? 'text-indigo-400' : isCompleted ? 'text-emerald-400' : 'text-slate-400'
+                    isCurrent ? 'text-brand' : isCompleted ? 'text-success-ink' : 'text-muted'
                   }`}
                 >
                   {stage.name}
                 </p>
-                <p className="text-[10px] text-slate-400 font-medium">
+                <p className="text-[10px] text-muted font-medium">
                   {stage.departmentId?.name || 'Department'}
                 </p>
 
                 {historyItem?.completedAt && (
-                  <div className="mt-1 text-[10px] text-slate-400 flex items-center md:justify-center space-x-1">
-                    <UserCheck className="w-3 h-3 text-emerald-500" />
+                  <div className="mt-1 text-[10px] text-muted flex items-center md:justify-center space-x-1">
+                    <UserCheck className="w-3 h-3 text-success-ink" />
                     <span>{historyItem.completedByName || 'Dept User'}</span>
                   </div>
                 )}
 
                 {historyItem?.completedAt && (
-                  <p className="text-[9px] text-slate-500 mt-0.5">
+                  <p className="text-[9px] text-muted mt-0.5">
                     {new Date(historyItem.completedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </p>
                 )}

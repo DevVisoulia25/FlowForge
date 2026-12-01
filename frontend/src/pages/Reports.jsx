@@ -40,7 +40,7 @@ const Reports = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <Navbar />
 
       <div className="flex flex-1">
@@ -49,13 +49,13 @@ const Reports = () => {
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-extrabold text-white tracking-tight">Production Analytics & Reports</h1>
-              <p className="text-xs text-slate-400">Generate report summaries and export raw manufacturing CSV files</p>
+              <h1 className="text-2xl font-extrabold text-ink tracking-tight">Production Analytics & Reports</h1>
+              <p className="text-xs text-muted">Generate report summaries and export raw manufacturing CSV files</p>
             </div>
 
             <button
               onClick={handleExportCSV}
-              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center space-x-2 shadow-lg shadow-emerald-600/20"
+              className="px-5 py-2.5 bg-success hover:bg-success text-ink font-bold rounded-xl text-xs flex items-center space-x-2 shadow-lg shadow-success/20"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>Export CSV Report</span>
@@ -72,28 +72,28 @@ const Reports = () => {
           )}
 
           {/* Department Performance Table */}
-          <div className="glass-panel p-6 rounded-3xl border border-slate-800 space-y-4">
-            <h2 className="text-sm font-bold text-white flex items-center space-x-2">
-              <BarChart3 className="w-4 h-4 text-indigo-400" />
+          <div className="glass-panel p-6 rounded-3xl border border-line space-y-4">
+            <h2 className="text-sm font-bold text-ink flex items-center space-x-2">
+              <BarChart3 className="w-4 h-4 text-brand" />
               <span>Department Workload Performance</span>
             </h2>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400">
+                  <tr className="border-b border-line text-muted">
                     <th className="py-3 px-4 font-semibold">Department Name</th>
                     <th className="py-3 px-4 font-semibold">Active Workload</th>
                     <th className="py-3 px-4 font-semibold">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60">
+                <tbody className="divide-y divide-line">
                   {metrics?.departmentLoads.map((dept) => (
-                    <tr key={dept._id} className="hover:bg-slate-900/40">
-                      <td className="py-3 px-4 font-bold text-white">{dept.name}</td>
-                      <td className="py-3 px-4 text-indigo-400 font-extrabold">{dept.activeOrders} orders</td>
+                    <tr key={dept._id} className="hover:bg-surface">
+                      <td className="py-3 px-4 font-bold text-ink">{dept.name}</td>
+                      <td className="py-3 px-4 text-brand font-extrabold">{dept.activeOrders} orders</td>
                       <td className="py-3 px-4">
-                        <span className="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full font-semibold">
+                        <span className="text-[10px] bg-brand/20 text-brand px-2 py-0.5 rounded-full font-semibold">
                           Operational
                         </span>
                       </td>
